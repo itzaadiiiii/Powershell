@@ -37,7 +37,10 @@ Set-PSReadLineOption -Colors @{
 
 function prompt {
     Write-Host "PS " -NoNewline -ForegroundColor Green
-    Write-Host "$(Get-Location)" -NoNewline -ForegroundColor Cyan
+    Write-Host "$(Get-Location) " -NoNewline -ForegroundColor Cyan
+    
+    Write-VcsStatus   # ✅ directly prints git branch
+    
     return "> "
 }
 
